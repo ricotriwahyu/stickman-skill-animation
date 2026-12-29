@@ -12,6 +12,8 @@ Read [SKILL.md](SKILL.md) before changing a shot or creating an episode. Use [RE
 
 ## New episode handoff
 
+Use `npm run voice` in `scripts/` only for requested ElevenLabs speech. See the README for the ignored root `.env` and `private/narration.txt`. Never print the key or include local secrets or generated narration in a commit. For a local soundtrack or silent preview use the normal renderer; no provider request is needed.
+
 Write a beat sheet before coding: `start–end | spoken line | eye/hand pose | object state | camera pivot | SFX`. Use the actual voice timing if available. Rebuild actions and camera cues for the new story; changing `SHORT_AUDIO` alone only changes sound and mouth amplitude. Default to a 9:16, 1080 × 1920, 60 fps master. Leave dialogue captions off unless requested. Keep the narration and any private inputs local. Do not publish or push unless explicitly requested.
 
 Return the requested deliverable, a preview or selected stills, and the checks actually run. When local execution is unavailable, provide editable files and commands and clearly identify the render as pending.

@@ -1,1 +1,9 @@
-{"type":"module","scripts":{"render":"node render.mjs"},"dependencies":{"puppeteer-core":"^26.3.0","three":"^0.188.0"}}
+{
+  "type": "module",
+  "scripts": {
+    "render": "node render.mjs",
+    "voice": "node narration.mjs",
+    "render:voice": "node render.mjs --voice"
+  },
+  "dependencies": {"puppeteer-core": "^26.3.0", "three": "^0.188.0"}
+}

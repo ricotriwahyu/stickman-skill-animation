@@ -13,6 +13,7 @@
 *.skill
 *.log
 .env.*
+!/.env.example
 orbit/
 orbit.jpg
 aset-editor/

@@ -21,6 +21,10 @@ Work in a copy of this directory. Read `README.md` for setup. The example in `sc
 - In `framing()`, use a pivot, radius, azimuth and elevation for orbit shots. Keep one side of the action axis. Preview the beginning, middle and end of the arc for obstructions, face distortion and screen direction. For a simple push-in, change distance without sweeping the room.
 - Use the user's permitted soundtrack. Mix short effects at actual contacts and leave room for speech. `SHORT_AUDIO` accepts a premixed file; the optional effects are credited in the README. The audio envelope drives jaw motion, not phoneme recognition.
 
+## Optional narration
+
+Prefer an existing `SHORT_AUDIO` file. For requested ElevenLabs synthesis, use the root `.env.example` as a template for an ignored `.env`. Read `ELEVENLABS_API_KEY` and `ELEVENLABS_VOICE_ID` through the Node helper, never the browser. Keep the script in `private/narration.txt`. From `scripts/` run `npm run voice` and measure the resulting MP3 before retiming the action. `npm run render:voice` also renders. Cache misses send text to the provider and may consume credits. Ordinary renders use a matching cached narration or the silent demo. Do not put credentials in prompts, logs, source or archives.
+
 ## Render and check
 
 From `scripts/`, run `npm ci` and `node render.mjs --preview`. Inspect `orbit.jpg`. For a new episode, replace the preview frame list, timing in `track`, `framing()`, character cues, `keypad`, `eggtimes`, `props()` and `overlay()`. Set the envelope length and frame loop in `render.mjs` to `ceil(duration * 60)`, and match audio trim to the duration. Keep the example's 60 fps unless the user requests otherwise.

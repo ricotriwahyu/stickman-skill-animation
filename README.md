@@ -43,6 +43,14 @@ node render.mjs
 
 The commands create `scripts/orbit.jpg`, `aset-editor/` and `output/short.mp4`. The default render is silent with demonstration mouth poses. To drive mouth motion and include audio, set `SHORT_AUDIO` to an absolute path to your own premixed soundtrack **outside the repository** before rendering. The 1,687-frame example runs for 28.12 seconds at 60 fps, 1080 × 1920. Audio is trimmed or padded to fit. For a different story length, retime the cues as described in the skill.
 
+## Optional ElevenLabs voiceover
+
+1. Copy [`.env.example`](.env.example) to `.env` in the **repository root**. Enter your `ELEVENLABS_API_KEY` and `ELEVENLABS_VOICE_ID` locally. `ELEVENLABS_MODEL_ID` defaults to `eleven_v4`. Environment variables override the file.
+2. Create `private/narration.txt` in the same root, using UTF-8. Write the lines to speak, including any delivery tags, e.g. `[curious] Kok tiap gue nelepon, ayam gue geter?`.
+3. From `scripts/`, run `npm run voice` to generate the narration alone, or `npm run render:voice` to generate and render in one step. These commands send the script to [ElevenLabs](https://elevenlabs.io/docs/api-reference/text-to-speech/convert) and may use credits on a cache miss.
+
+`SHORT_AUDIO` takes priority over generation. Otherwise, the renderer reuses a matching `private/voice-*.mp3` for the same text, model and voice. With no matching audio, `npm run render` produces a silent demo. Preview and asset export never request speech. Keep `.env` and `private/` local; both are ignored by Git. For a new recording, check the voice timing before exporting the fixed-length example.
+
 ## Assets
 
 | Directory | Contents |
