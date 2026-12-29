@@ -1,8 +1,8 @@
-# Claude ChatGPT Skill Short
+# Stickman Skill Animation
 
 **Draw the cast in 2D. Build the room in 3D. Move the camera around the joke.**
 
-This reusable animation skill includes a working Three.js scene, transparent character poses and textured GLB models. The example is *Ayam Salah Sambung* (Wrong Number): a chicken swallows a SIM card, becomes a phone operator and lays an egg for every number dialed. Then Dad enters his birth year.
+This reusable animation skill works with **Claude and ChatGPT**. It includes a working Three.js scene, transparent character poses and textured GLB models. The example is *Ayam Salah Sambung* (Wrong Number): a chicken swallows a SIM card, becomes a phone operator and lays an egg for every number dialed. Then Dad enters his birth year.
 
 ## The orbit
 
@@ -16,7 +16,7 @@ Three angles from the same continuous shot. The camera moves around the counter 
 
 Download the repository. Give your agent [SKILL.md](SKILL.md) and the project files together. For a local skills directory, keep `SKILL.md`, `scripts/` and `assets/` in one folder named `hybrid-shorts-orbit`. A chat-only session can help plan shots; local rendering needs the tools below.
 
-Agents that read [AGENTS.md](AGENTS.md) can start there. Otherwise, explicitly point the agent to both instruction files. Try this prompt:
+Claude and ChatGPT agents that read [AGENTS.md](AGENTS.md) can start there. Otherwise, explicitly point the agent to both instruction files. Try this prompt:
 
 ```text
 Read AGENTS.md and SKILL.md. Create a new 25-second Indonesian comedy Short

@@ -1,4 +1,4 @@
-# Instructions for animation agents
+# Instructions for Claude and ChatGPT animation agents
 
 Read [SKILL.md](SKILL.md) before changing a shot or creating an episode. Use [README.md](README.md) for setup and the 18 rendered frames as visual references. Work in a copy for each new episode so the working example remains reproducible.
 
