@@ -16,7 +16,18 @@ Three angles from the same continuous shot. The camera moves around the counter 
 
 Download the repository. Give your agent [SKILL.md](SKILL.md) and the project files together. For a local skills directory, keep `SKILL.md`, `scripts/` and `assets/` in one folder named `hybrid-shorts-orbit`. A chat-only session can help plan shots; local rendering needs the tools below.
 
-> Make a new 9:16 comedy short using this set. Keep the chicken on the counter and track a rolling egg. Preview three camera angles before rendering.
+Agents that read [AGENTS.md](AGENTS.md) can start there. Otherwise, explicitly point the agent to both instruction files. Try this prompt:
+
+```text
+Read AGENTS.md and SKILL.md. Create a new 25-second Indonesian comedy Short
+in a copy of this project. Dede scans an egg at checkout. The chicken prints
+a receipt. Dad asks for a refund and the chicken takes the egg back.
+Keep the 2D cast and textured 3D warung. Show the scanner touching the egg,
+orbit the chicken as the receipt unrolls, then hold on Dad's reaction.
+Write the beat sheet and render a preview first. Use silent timing if no
+voice is supplied. Export the finished episode at 1080x1920, 60 fps and
+check the output with ffprobe. Keep private recordings out of Git.
+```
 
 ## Rebuild the example
 
