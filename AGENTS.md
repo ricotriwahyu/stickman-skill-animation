@@ -1,6 +1,10 @@
 # Instructions for Claude and ChatGPT animation agents
 
-Read [SKILL.md](SKILL.md) before changing a shot or creating an episode. Use [README.md](README.md) for setup and the 18 rendered frames as visual references. Work in a copy for each new episode so the working example remains reproducible.
+Read [SKILL.md](SKILL.md) before changing a shot or creating an episode. Use [README.md](README.md) for setup and rendered references. Work in a copy for each new episode so the working example remains reproducible.
+
+For a reusable location or a street cast, check [CITY.md](CITY.md) before building new geometry. Use `npm run city:preview` from `scripts/` to inspect a preset. The `city` catalog entry is a location reel, not a story. If the request is only for a preset shot, use the existing configuration rather than authoring a new episode.
+
+When asked for another episode, read [SERIES.md](SERIES.md) and `scripts/episodes/catalog.mjs` first. Create a new episode module and catalog entry. Preserve existing entries. A new voiceover, title, recolor or variation of an existing prop sequence does not count as a new episode. Compare your proposed opening, central action and final image against both existing stories before rendering.
 
 ## Match the example
 

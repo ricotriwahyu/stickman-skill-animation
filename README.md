@@ -2,9 +2,31 @@
 
 **Draw the cast in 2D. Build the room in 3D. Move the camera around the joke.**
 
-This reusable animation skill works with **Claude and ChatGPT**. It includes a working Three.js scene, transparent character poses and textured GLB models. The example is *Ayam Salah Sambung* (Wrong Number): a chicken swallows a SIM card, becomes a phone operator and lays an egg for every number dialed. Then Dad enters his birth year.
+This reusable animation skill for **Claude and ChatGPT** includes two standalone episodes, a Three.js renderer, transparent character poses and textured GLB models. The cast shares a drawing rig. Each story has its own staging, timing, props, sound cues and camera moves.
 
-## The orbit
+## City kit · ready to render
+
+Pick a set, one or two actors, an action and a camera in [`scripts/city.json`](scripts/city.json). From `scripts/`, run `npm ci` once, then `npm run city:preview` or `npm run city`. No scene code is needed for a preset shot. [Full guide and examples](CITY.md).
+
+| Six 3D locations | 24 characters · five poses each |
+|:---:|:---:|
+| [![Location gallery](assets/city/locations.jpg)](assets/city/sets/) | [![Cast gallery](assets/city/characters.jpg)](assets/city/cast/) |
+
+## Episode 02 · Warung Air
+
+Dede buys a secondhand fan. At level two, Dad loses his cap. At level three, the diner takes off. Dad starts serving in-flight meals and finds a new way to charge for takeout.
+
+| The fan | Level two | The reveal |
+|:---:|:---:|:---:|
+| ![Dede and the fan](assets/warung-air/01.jpg) | ![Dad loses his cap](assets/warung-air/02.jpg) | ![The diner takes off](assets/warung-air/03.jpg) |
+| **Cabin announcement** | **In-flight meal** | **Takeout** |
+| ![Dad at the mic](assets/warung-air/04.jpg) | ![Fried rice](assets/warung-air/05.jpg) | ![Meal by parachute](assets/warung-air/06.jpg) |
+
+[Episode script](scripts/episodes/warung-air.txt) · [Choreography](scripts/episodes/warung-air.js) · [How to make episode 3](SERIES.md)
+
+## Episode 01 · Ayam Salah Sambung
+
+A chicken swallows a SIM card, becomes a phone operator and lays an egg for every number dialed. Then Dad enters his birth year.
 
 Three angles from the same continuous shot. The camera moves around the counter while the chicken remains a hand-drawn-style 2D character.
 
@@ -19,37 +41,40 @@ Download the repository. Give your agent [SKILL.md](SKILL.md) and the project fi
 Claude and ChatGPT agents that read [AGENTS.md](AGENTS.md) can start there. Otherwise, explicitly point the agent to both instruction files. Try this prompt:
 
 ```text
-Read AGENTS.md and SKILL.md. Create a new 25-second Indonesian comedy Short
-in a copy of this project. Dede scans an egg at checkout. The chicken prints
-a receipt. Dad asks for a refund and the chicken takes the egg back.
-Keep the 2D cast and textured 3D warung. Show the scanner touching the egg,
-orbit the chicken as the receipt unrolls, then hold on Dad's reaction.
+Read AGENTS.md, SKILL.md and SERIES.md. Create episode 3 in Indonesian.
+Keep the 2D cast and textured 3D warung. Invent three premises and pick
+the most distinct one. Give it a new physical gag and a new final image.
+Add a module and catalog entry without replacing the previous episodes.
 Write the beat sheet and render a preview first. Use silent timing if no
 voice is supplied. Export the finished episode at 1080x1920, 60 fps and
 check the output with ffprobe. Keep private recordings out of Git.
 ```
 
-## Rebuild the example
+## Render an episode
 
 Use Node.js 26, npm, desktop Chrome, and FFmpeg on your PATH. Preview sheets also use Python 3 with Pillow (`python -m pip install Pillow`). If Chrome is installed in a custom location, set `CHROME_PATH` to its executable.
 
 ```sh
 cd scripts
 npm ci
-node render.mjs --preview
-node render.mjs --assets
-node render.mjs
+node render.mjs --episode warung-air --preview
+node render.mjs --episode warung-air
 ```
 
-The commands create `scripts/orbit.jpg`, `aset-editor/` and `output/short.mp4`. The default render is silent with demonstration mouth poses. To drive mouth motion and include audio, set `SHORT_AUDIO` to an absolute path to your own premixed soundtrack **outside the repository** before rendering. The 1,687-frame example runs for 28.12 seconds at 60 fps, 1080 × 1920. Audio is trimmed or padded to fit. For a different story length, retime the cues as described in the skill.
+| Episode ID | Length at 60 fps | Preview | Output |
+|---|---|---|---|
+| `petok` (default) | 1,687 frames · 28.12 s | `scripts/orbit.jpg` | `output/short.mp4` |
+| `warung-air` | 1,872 frames · 31.20 s | `output/warung-air-preview.jpg` | `output/warung-air.mp4` |
+
+Both render at 1080 × 1920. Without audio, the renderer uses demonstration mouth poses. Set `SHORT_AUDIO` to your episode's premixed soundtrack to include sound. Audio is trimmed or padded to the episode duration. `node render.mjs --assets` exports the original episode's models and PNGs to `aset-editor/`.
 
 ## Optional ElevenLabs voiceover
 
 1. Copy [`.env.example`](.env.example) to `.env` in the **repository root**. Enter your `ELEVENLABS_API_KEY` and `ELEVENLABS_VOICE_ID` locally. `ELEVENLABS_MODEL_ID` defaults to `eleven_v4`. Environment variables override the file.
-2. Create `private/narration.txt` in the same root, using UTF-8. Write the lines to speak, including any delivery tags, e.g. `[curious] Kok tiap gue nelepon, ayam gue geter?`.
+2. Create `private/narration.txt` for episode 1, or copy `scripts/episodes/warung-air.txt` to `private/warung-air.txt` for episode 2. Use UTF-8.
 3. From `scripts/`, run `npm run voice` to generate the narration alone, or `npm run render:voice` to generate and render in one step. These commands send the script to [ElevenLabs](https://elevenlabs.io/docs/api-reference/text-to-speech/convert) and may use credits on a cache miss.
 
-`SHORT_AUDIO` takes priority over generation. Otherwise, the renderer reuses a matching `private/voice-*.mp3` for the same text, model and voice. With no matching audio, `npm run render` produces a silent demo. Preview and asset export never request speech. Keep `.env` and `private/` local; both are ignored by Git. For a new recording, check the voice timing before exporting the fixed-length example.
+For episode 2, use `npm run voice -- --episode warung-air` or `npm run render:voice -- --episode warung-air`. `SHORT_AUDIO` takes priority over generation. Otherwise, the renderer reuses a matching `private/voice-*.mp3` for the same text, model and voice. Preview and asset export never request speech. Keep `.env` and `private/` local; both are ignored by Git. Check new recordings against the scene timing before rendering.
 
 ## Assets
 

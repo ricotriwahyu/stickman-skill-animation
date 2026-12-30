@@ -3,10 +3,11 @@ import path from 'node:path';
 import {parseEnv} from 'node:util';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
+import {selectEpisode} from './episodes/catalog.mjs';
 
 const project = path.resolve(import.meta.dirname, '..');
 
-export async function narration({generate = false, root = project} = {}) {
+export async function narration({generate = false, root = project, voiceScript='narration'} = {}) {
   const file = path.join(root, '.env');
   const local = fs.existsSync(file) ? parseEnv(fs.readFileSync(file, 'utf8')) : {};
   const get = name => (process.env[name] ?? local[name] ?? '').trim();
@@ -18,12 +19,12 @@ export async function narration({generate = false, root = project} = {}) {
   }
 
   const dir = path.join(root, 'private');
-  const script = path.join(dir, 'narration.txt');
+  const script = path.join(dir, `${voiceScript}.txt`);
   const voice = get('ELEVENLABS_VOICE_ID');
   const model = get('ELEVENLABS_MODEL_ID') || 'eleven_v4';
   const text = fs.existsSync(script) ? fs.readFileSync(script, 'utf8').trim() : '';
   if (!text || !voice) {
-    if (generate) throw Error('Set ELEVENLABS_VOICE_ID and write private/narration.txt first.');
+    if (generate) throw Error(`Set ELEVENLABS_VOICE_ID and write private/${voiceScript}.txt first.`);
     return null;
   }
   if (!/^[a-zA-Z0-9_-]+$/.test(voice)) throw Error('Invalid ELEVENLABS_VOICE_ID.');
@@ -61,7 +62,7 @@ export async function narration({generate = false, root = project} = {}) {
 
 if (import.meta.main) {
   try {
-    const audio = await narration({generate: true});
+    const audio = await narration({generate: true, voiceScript: selectEpisode(process.argv).voice});
     console.log('Narration ready:', path.basename(audio));
   } catch (err) { console.error(err.message); process.exitCode = 1; }
 }

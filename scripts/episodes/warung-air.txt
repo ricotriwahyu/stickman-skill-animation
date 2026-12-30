@@ -1,0 +1,11 @@
+[excited] Gue beli kipas angin bekas. Ada tiga kecepatan.
+[relaxed] Level satu. Adem.
+[surprised] Level dua. Peci bokap gue terbang!
+[curious] Gue penasaran dong. Kalau level tiga?
+[confused] Loh? Kok anginnya malah berhenti?
+[shouts] Astaga! Warungnya yang terbang!
+[panicked] Gue panik. Bokap gue malah ambil mikrofon.
+[formal] Selamat datang di Warung Air.
+[calmly] Nasi gorengnya, mau makan di sini... atau dibungkus?
+[shouts] Dibungkus, Pak!
+[deadpan] Oke. Parasutnya nambah lima ribu.

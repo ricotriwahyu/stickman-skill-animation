@@ -1,6 +1,10 @@
 {
   "type": "module",
   "scripts": {
+    "city": "node render.mjs --episode city --preset city.json",
+    "city:preview": "node render.mjs --episode city --preset city.json --preview",
+    "city:export": "node render.mjs --episode city --export-city",
+    "city:tour": "node render.mjs --episode city",
     "render": "node render.mjs",
     "voice": "node narration.mjs",
     "render:voice": "node render.mjs --voice"

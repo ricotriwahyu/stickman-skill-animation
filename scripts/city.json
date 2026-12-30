@@ -1,0 +1,7 @@
+{
+  "location": "market-street",
+  "cast": ["chef", "cat"],
+  "action": "intro",
+  "camera": "orbit",
+  "seconds": 6
+}
